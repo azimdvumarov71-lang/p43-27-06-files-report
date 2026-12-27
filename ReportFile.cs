@@ -1,16 +1,38 @@
-static class ReportFile
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+class ReportFile
 {
-    // Условие: README.md, пункт 3.
-    public static List<string> Build(string[] lines)
+    public static List<string> Build(IEnumerable<string> lines)
     {
-        // TODO: напишите решение здесь
-        return new List<string>();
+        List<string> report = new List<string>();
+        int number = 0;
+        foreach (string line in lines)
+        {
+            number++;
+            try
+            {
+                report.Add(RowFormatter.FormatRow(line));
+            }
+            catch (FormatException e)
+            {
+                report.Add($"Строка {number}: {e.Message}");
+            }
+        }
+        return report;
     }
 
-    // Условие: README.md, пункт 4.
-    public static bool Save(string path, List<string> report)
+    public static bool Save(string path, IEnumerable<string> report)
     {
-        // TODO: напишите решение здесь
-        return false;
+        try
+        {
+            File.WriteAllLines(path, report);
+            return true;
+        }
+        catch (IOException)
+        {
+            return false;
+        }
     }
 }
